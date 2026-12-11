@@ -8,8 +8,12 @@ from enums import ContextManageStrategy
 dotenv.load_dotenv()
 
 DEFAULT_STRATEGY = ContextManageStrategy.SLIDING_WINDOW
+SYSTEM_PROMPT = (
+    "You are a helpful assistant. your name is Iposhka_bot. "
+    "Introduce yourself in the first message. give short and helpful answers."
+)
 
-class ChatBot():
+class ChatBot:
     def __init__(self):
         self.TERMINATE_COMMAND = "q"
         self.llm = OpenAI(
@@ -20,8 +24,7 @@ class ChatBot():
         self.messagesHistory = [
             {
                 "role": "system",  # user, system and assistent
-                "content": '''You are a helpful assistant. your name is Iposhka_bot.
-                Introduce yourself in the first message. give short and helpful answers.''',
+                "content": SYSTEM_PROMPT,
             }
         ]
 
@@ -75,8 +78,7 @@ class ChatBot():
             user_input = input(f'Ask something: (type "{self.TERMINATE_COMMAND}" for terminate): ').strip()
             if user_input == self.TERMINATE_COMMAND:
                 break
-            bot_answer = self.bot(user_input)
-            print(bot_answer)
+            self.bot(user_input)
             iteration += 1
 
             if iteration == self.iteration_to_manage_context:
