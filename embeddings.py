@@ -1,0 +1,24 @@
+import dotenv
+from sentence_transformers import SentenceTransformer
+
+dotenv.load_dotenv()
+
+model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
+
+def find_embeddings():
+    sentences = [
+        "That is a happy person",
+        "That is a happy dog",
+        "That is a very happy person",
+        "Today is a sunny day"
+    ]
+
+    embeddings = model.encode(sentences)
+    print(embeddings.shape)
+
+def main():
+    find_embeddings()
+
+
+if __name__ == "__main__":
+    main()
