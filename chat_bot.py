@@ -4,18 +4,13 @@ import dotenv
 import os
 from openai import OpenAI
 from enums import ContextManageStrategy
+from constants import DEFAULT_STRATEGY, SYSTEM_PROMPT_CHAT_BOT, TERMINATE_COMMAND
 
 dotenv.load_dotenv()
 
-DEFAULT_STRATEGY = ContextManageStrategy.SLIDING_WINDOW
-SYSTEM_PROMPT = (
-    "You are a helpful assistant. your name is Iposhka_bot. "
-    "Introduce yourself in the first message. give short and helpful answers."
-)
-
 class ChatBot:
     def __init__(self):
-        self.TERMINATE_COMMAND = "q"
+        self.TERMINATE_COMMAND = TERMINATE_COMMAND
         self.llm = OpenAI(
             api_key=os.getenv('LLM_API_KEY'),
             base_url=os.getenv('BASE_URL')
@@ -24,7 +19,7 @@ class ChatBot:
         self.messagesHistory = [
             {
                 "role": "system",  # user, system and assistent
-                "content": SYSTEM_PROMPT,
+                "content": SYSTEM_PROMPT_CHAT_BOT,
             }
         ]
 
