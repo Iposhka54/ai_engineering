@@ -14,15 +14,7 @@ def find_closest(query, sentences):
     embeddings = model.encode(sentences)
     query_embedding = model.encode(query)
 
-    closest_index = 0
-    closest_score = -1
-
-    for index, vector in enumerate(embeddings):
-        similarity = util.cos_sim(vector, query_embedding).item()
-        if similarity > closest_score:
-            closest_score = similarity
-            closest_index = index
-    return sentences[closest_index]
+    return util.semantic_search(query_embedding, embeddings, top_k=2)
 
 def main():
     sentences = [
@@ -32,9 +24,8 @@ def main():
         "Today is a sunny day"
     ]
     query = "I am feeling good today"
-    closest_sentence = find_closest(query, sentences)
-    print(closest_sentence)
-
+    result = find_closest(query, sentences)
+    print(result)
 
 if __name__ == "__main__":
     main()
