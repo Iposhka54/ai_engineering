@@ -70,12 +70,12 @@ def read_pdf_file(file_name):
         docs.append(doc)
     return docs
 
-def main():
+def update_database_from_pdf_file(file_name):
     docs = read_pdf_file('symptoms.pdf')
 
     splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
-         chunk_size=110,
-         chunk_overlap=10
+        chunk_size=110,
+        chunk_overlap=10
     )
 
     chunks = splitter.split_documents(docs)
@@ -83,6 +83,7 @@ def main():
 
     vectorstore.add_documents(chunks, ids=ids)
 
+def main():
     while True:
         user_input = input(f'Ask something: (type "{TERMINATE_COMMAND}" for terminate): ').strip()
         if user_input == TERMINATE_COMMAND:
